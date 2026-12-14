@@ -27,7 +27,7 @@
         .skill-tag { display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#9ca3af;transition:all 0.2s; }
         .skill-tag:hover { background:rgba(244,114,182,0.12);border-color:rgba(244,114,182,0.35);color:#fbcfe8; }
 
-        .nav-link { position:relative;padding:6px 12px;font-size:0.9rem;font-weight:500;color:rgba(255,255,255,0.55);transition:color 0.2s;text-decoration:none; }
+        .nav-link { position:relative;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:0.92rem;font-weight:500;color:rgba(255,255,255,0.78);transition:color 0.2s;text-decoration:none; }
         .nav-link::after { content:'';position:absolute;bottom:0;left:12px;width:0;height:2px;background:var(--pink);transition:width 0.3s; }
         .nav-link:hover { color:#fff; }
         .nav-link:hover::after { width:calc(100% - 24px); }
@@ -41,11 +41,11 @@
         .img-card:hover .overlay { opacity:1; }
 
         .type-badge { display:inline-block;padding:3px 10px;border-radius:4px;font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:rgba(175,202,11,0.14);color:#AFCA0B;margin-bottom:8px; }
-        .client-pill { padding:7px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:999px;font-size:0.82rem;color:rgba(255,255,255,0.5);transition:all 0.2s; }
+        .client-pill { padding:7px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:999px;font-size:0.82rem;color:rgba(255,255,255,0.75);transition:all 0.2s; }
         .client-pill:hover { background:rgba(244,114,182,0.08);border-color:rgba(244,114,182,0.25);color:#fbcfe8; }
 
         .section-tag { font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--pink);margin-bottom:10px; }
-        .cert-item { display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.84rem;color:#6b7280; }
+        .cert-item { display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.84rem;color:#9ca3af; }
         .cert-item::before { content:'✓';color:#AFCA0B;font-weight:700;flex-shrink:0; }
 
         .contact-form-container input,
@@ -56,6 +56,20 @@
         .contact-form-container textarea:focus { border-color:var(--pink);outline:none;background:rgba(255,255,255,0.06); }
         .contact-form-container button { background:linear-gradient(135deg,#f472b6,#ec4899);color:#000;padding:14px 32px;border-radius:10px;font-weight:700;font-size:1rem;transition:transform 0.2s,box-shadow 0.2s;border:none;cursor:pointer;width:100%; }
         .contact-form-container button:hover { transform:translateY(-2px);box-shadow:0 8px 25px rgba(244,114,182,0.28); }
+
+        /* Tailwind 2 (CDN) no trae los modificadores de opacidad: se definen aquí para que los bordes sean sutiles y no grises claros */
+        .border-white\/5 { border-color:rgba(255,255,255,0.07); }
+        .hover\:border-pink-500\/20:hover { border-color:rgba(244,114,182,0.3); }
+        .hover\:border-pink-500\/40:hover { border-color:rgba(244,114,182,0.45); }
+        section[id] { scroll-margin-top:80px; }  /* el menú fijo no tapa el título al saltar a una sección */
+        /* Accesibilidad: foco visible (WCAG 2.4.7) y menos movimiento si la persona lo pide */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--pink); outline-offset:3px; border-radius:6px; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+        .nav-cta { display:inline-flex;align-items:center;min-height:44px;margin-left:8px;padding:10px 18px;border-radius:10px;font-size:0.9rem;font-weight:700;background:var(--pink);color:#000;text-decoration:none;transition:transform 0.2s; }
+        .nav-cta:hover { transform:translateY(-1px); }
+        .link-btn { display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;font-size:0.85rem;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.18);color:#e5e7eb;transition:border-color 0.2s,background 0.2s; }
+        .link-btn:hover { border-color:rgba(244,114,182,0.5);background:rgba(244,114,182,0.08); }
+        .link-btn.primary { background:var(--pink);border-color:var(--pink);color:#000; }
 
         /* Secciones alternadas negro / gris muy oscuro */
         .s-black  { background:#000000; }
@@ -73,39 +87,33 @@
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-4 focus:bg-pink-600 focus:z-50">Saltar al contenido</a>
 
 <!-- HEADER -->
-<header class="fixed w-full top-0 z-50 border-b border-white/5" style="background:rgba(0,0,0,0.88);backdrop-filter:blur(14px);">
+<header class="fixed w-full top-0 z-50" style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.88);backdrop-filter:blur(14px);">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between h-16">
-            <a href="#inicio" class="flex items-center gap-3">
-                <img src="assets/images/logos/CH_punto.png" alt="Logo" class="h-11 w-11 object-contain">
+            <a href="#inicio" class="flex items-center gap-3" aria-label="Ir al inicio">
+                <img src="assets/images/logos/CH_punto.png" alt="" class="h-11 w-11 object-contain">
                 <span class="hidden sm:block font-semibold text-white text-sm tracking-wide">Claudia Barahona Chang</span>
             </a>
             <button class="lg:hidden p-2 text-gray-400 hover:text-white" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-button">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <div class="hidden lg:flex items-center gap-1">
-                <a href="#inicio"    class="nav-link">Inicio</a>
                 <a href="#sobre-mi"  class="nav-link">Sobre mí</a>
                 <a href="#servicios" class="nav-link">Servicios</a>
-                <a href="#sitios" class="nav-link">Sitios web</a>
+                <a href="#sitios"    class="nav-link">Sitios web</a>
                 <a href="#proyectos" class="nav-link">Proyectos</a>
-                <a href="#datos" class="nav-link">Ciencia de datos</a>
-                <a href="#automatizacion" class="nav-link">Automatización IA</a>
-                <a href="#clientes"  class="nav-link">Clientes</a>
-                <a href="#contacto"  class="nav-link">Contacto</a>
+                <a href="#datos"     class="nav-link">Datos e IA</a>
+                <a href="#contacto"  class="nav-cta">Contacto</a>
             </div>
         </div>
         <div class="lg:hidden hidden" id="mobile-menu">
             <ul class="px-2 pt-2 pb-3 space-y-1">
-                <li><a href="#inicio"    class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Inicio</a></li>
-                <li><a href="#sobre-mi"  class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Sobre mí</a></li>
-                <li><a href="#servicios" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Servicios</a></li>
-                <li><a href="#sitios" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Sitios web</a></li>
-                <li><a href="#proyectos" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Proyectos</a></li>
-                <li><a href="#datos" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Ciencia de datos</a></li>
-                <li><a href="#automatizacion" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Automatización IA</a></li>
-                <li><a href="#clientes"  class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Clientes</a></li>
-                <li><a href="#contacto"  class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/5">Contacto</a></li>
+                <li><a href="#sobre-mi" class="block px-3 py-3 rounded-lg text-base text-gray-200 hover:bg-gray-900">Sobre mí</a></li>
+                <li><a href="#servicios" class="block px-3 py-3 rounded-lg text-base text-gray-200 hover:bg-gray-900">Servicios</a></li>
+                <li><a href="#sitios" class="block px-3 py-3 rounded-lg text-base text-gray-200 hover:bg-gray-900">Sitios web</a></li>
+                <li><a href="#proyectos" class="block px-3 py-3 rounded-lg text-base text-gray-200 hover:bg-gray-900">Proyectos</a></li>
+                <li><a href="#datos" class="block px-3 py-3 rounded-lg text-base text-gray-200 hover:bg-gray-900">Datos e IA</a></li>
+                <li><a href="#contacto" class="block px-3 py-3 rounded-lg text-base text-gray-200 hover:bg-gray-900">Contacto</a></li>
             </ul>
         </div>
     </nav>
@@ -126,20 +134,20 @@
                 <h1 class="font-bold text-white leading-tight mb-4" style="font-size:clamp(2.8rem,6vw,4.5rem);line-height:1.05;">
                     Claudia<br/>
                     <span style="color:#f472b6;">Barahona</span><br/>
-                    <span style="color:#4b5563;font-size:0.65em;">Chang</span>
+                    <span style="color:#9ca3af;font-size:0.65em;">Chang</span>
                 </h1>
                 <p class="text-gray-400 font-medium mb-2 text-lg">Directora · C&C Comunicaciones Estratégicas</p>
-                <p class="text-gray-600 leading-relaxed mb-8 max-w-md">20+ años transformando información institucional en comunicación clara, visual e impactante para organizaciones públicas y privadas.</p>
+                <p class="text-gray-400 leading-relaxed mb-8 max-w-md">20+ años transformando información institucional en comunicación clara, visual e impactante para organizaciones públicas y privadas.</p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#sitios" class="px-7 py-3 rounded-xl font-bold transition-all hover:-translate-y-1" style="background:#f472b6;color:#000;">Ver proyectos</a>
-                    <a href="https://www.cycomunicaciones.com" target="_blank" class="px-7 py-3 rounded-xl font-semibold transition-all hover:border-pink-500/40 hover:text-gray-200" style="border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.45);">cycomunicaciones.com →</a>
+                    <a href="https://www.cycomunicaciones.com" target="_blank" rel="noopener" class="px-7 py-3 rounded-xl font-semibold transition-all hover:border-pink-500/40 hover:text-gray-200" style="border:1px solid rgba(255,255,255,0.22);color:rgba(255,255,255,0.85);">cycomunicaciones.com →</a>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4 fade-up-d">
-                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">20+</div><div class="text-sm text-gray-600 leading-snug">Años en comunicación estratégica</div></div>
-                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">40+</div><div class="text-sm text-gray-600 leading-snug">Organizaciones atendidas</div></div>
-                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">8</div><div class="text-sm text-gray-600 leading-snug">Sitios web publicados</div></div>
-                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">10</div><div class="text-sm text-gray-600 leading-snug">Proyectos de ciencia de datos</div></div>
+                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">20+</div><div class="text-sm text-gray-400 leading-snug">Años en comunicación estratégica</div></div>
+                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">40+</div><div class="text-sm text-gray-400 leading-snug">Organizaciones atendidas</div></div>
+                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">8</div><div class="text-sm text-gray-400 leading-snug">Sitios web publicados</div></div>
+                <div class="stat-card"><div class="text-4xl font-bold mb-1" style="color:#AFCA0B">10</div><div class="text-sm text-gray-400 leading-snug">Proyectos de ciencia de datos</div></div>
             </div>
         </div>
     </div>
@@ -161,8 +169,8 @@
                     <h2 class="text-3xl md:text-4xl font-bold text-white leading-tight">Comunicadora estratégica,<br/><span style="color:#f472b6;">diseñadora y fundadora</span></h2>
                 </div>
                 <p class="text-gray-400 leading-relaxed">Soy <strong class="text-white">Claudia Barahona Chang</strong>, fundadora y directora de <strong style="color:#f472b6;">C&C Comunicaciones Estratégicas</strong>. Con más de 20 años de trayectoria, he liderado proyectos de branding, diseño editorial, UX/UI y comunicación institucional para más de 40 organizaciones.</p>
-                <p class="text-gray-600 leading-relaxed">Mi especialidad es transformar información técnica e institucional en productos visuales claros y accesibles — desde manuales de marca y cuentas públicas hasta presentaciones ejecutivas y brochures corporativos.</p>
-                <p class="text-gray-600 leading-relaxed">Hoy sumo <strong class="text-gray-300">ciencia de datos y machine learning con Python</strong> (Bootcamp Skillnest / SONDA, 2026) a lo que llamo <strong style="color:#AFCA0B;">comunicación basada en datos</strong>: entender audiencias, territorios y resultados para decidir con evidencia. Además me especializo en <strong class="text-gray-300">automatización de procesos y agentes de IA</strong> con n8n, Make, APIs y bases de datos (Bootcamp Skillnest / Banco de Chile). <a href="#datos" style="color:#60a5fa;">Ver proyectos de datos →</a></p>
+                <p class="text-gray-400 leading-relaxed">Mi especialidad es transformar información técnica e institucional en productos visuales claros y accesibles — desde manuales de marca y cuentas públicas hasta presentaciones ejecutivas y brochures corporativos.</p>
+                <p class="text-gray-400 leading-relaxed">Hoy sumo <strong class="text-gray-300">ciencia de datos y machine learning con Python</strong> (Bootcamp Skillnest / SONDA, 2026) a lo que llamo <strong style="color:#AFCA0B;">comunicación basada en datos</strong>: entender audiencias, territorios y resultados para decidir con evidencia. Además me especializo en <strong class="text-gray-300">automatización de procesos y agentes de IA</strong> con n8n, Make, APIs y bases de datos (Bootcamp Skillnest / Banco de Chile). <a href="#datos" style="color:#60a5fa;">Ver proyectos de datos →</a></p>
                 <div>
                     <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Certificaciones</h3>
                     <div class="cert-item">Marketing Digital — Talento Digital Chile</div>
@@ -181,7 +189,7 @@
 <section id="habilidades" class="s-dark2 py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <p class="section-tag text-center">Habilidades</p>
-        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-12"><i class="fas fa-star mr-3" style="color:#f472b6;font-size:0.8em;"></i>¿Qué sé hacer?</h2>
+        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-12">¿Qué sé hacer?</h2>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="p-6 rounded-2xl border border-white/5" style="background:#1c1c1c;">
                 <h3 class="text-sm font-semibold mb-4" style="color:#f472b6;"><i class="fas fa-palette mr-2"></i>Diseño & UX/UI</h3>
@@ -202,7 +210,7 @@
             </div>
             <div class="p-6 rounded-2xl border border-white/5" style="background:#1c1c1c;">
                 <h3 class="text-sm font-semibold mb-4" style="color:#f472b6;"><i class="fas fa-server mr-2"></i>Integraciones, datos e infraestructura</h3>
-                <div class="flex flex-wrap gap-2"><span class="skill-tag">APIs REST</span><span class="skill-tag">Webhooks</span><span class="skill-tag">JSON</span><span class="skill-tag">Postman</span><span class="skill-tag">OAuth 2.0 / JWT / API Key</span><span class="skill-tag">SQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Supabase</span><span class="skill-tag">Docker</span><span class="skill-tag">Docker Compose</span><span class="skill-tag">ngrok / Cloudflare Tunnel</span></div>
+                <div class="flex flex-wrap gap-2"><span class="skill-tag">APIs REST</span><span class="skill-tag">Webhooks</span><span class="skill-tag">JSON</span><span class="skill-tag">Postman</span><span class="skill-tag">OAuth 2.0 / JWT / API Key</span><span class="skill-tag">SQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">pgvector</span><span class="skill-tag">Supabase</span><span class="skill-tag">Docker</span><span class="skill-tag">Docker Compose</span><span class="skill-tag">ngrok / Cloudflare Tunnel</span></div>
             </div>
             <div class="p-6 rounded-2xl border border-white/5" style="background:#1c1c1c;">
                 <h3 class="text-sm font-semibold mb-4" style="color:#f472b6;"><i class="fas fa-project-diagram mr-2"></i>Procesos y analítica</h3>
@@ -218,14 +226,14 @@
         <p class="section-tag text-center">Qué ofrezco</p>
         <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-12">Servicios</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🎯</div><h3 class="text-sm font-bold text-white mb-2">Comunicación Estratégica</h3><p class="text-gray-600 text-sm leading-relaxed">Propuesta de valor, mensajes clave y relato institucional para emprendimientos, pymes e instituciones públicas.</p></div>
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🎨</div><h3 class="text-sm font-bold text-white mb-2">Branding & Diseño Editorial</h3><p class="text-gray-600 text-sm leading-relaxed">Manuales de marca, identidad visual, brochures, folletos, infografías y piezas gráficas institucionales.</p></div>
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🏛️</div><h3 class="text-sm font-bold text-white mb-2">Comunicación Institucional</h3><p class="text-gray-600 text-sm leading-relaxed">Cuentas públicas, protocolos y ceremonias, presentaciones ejecutivas para organismos del sector público.</p></div>
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">📱</div><h3 class="text-sm font-bold text-white mb-2">Marketing Digital</h3><p class="text-gray-600 text-sm leading-relaxed">Estrategia de contenidos, gestión de redes, campañas Meta y Google Ads, email marketing y métricas.</p></div>
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">💻</div><h3 class="text-sm font-bold text-white mb-2">Desarrollo Web & UX/UI</h3><p class="text-gray-600 text-sm leading-relaxed">Sitios web orientados a conversión, auditorías UX/UI, optimización de performance y experiencia de usuario.</p></div>
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🗳️</div><h3 class="text-sm font-bold text-white mb-2">Comunicación Política</h3><p class="text-gray-600 text-sm leading-relaxed">Asesoría en comunicación para partidos políticos, candidaturas e instituciones con agenda pública.</p></div>
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🤖</div><h3 class="text-sm font-bold text-white mb-2">Automatización con IA</h3><p class="text-gray-600 text-sm leading-relaxed">Flujos en n8n y Make que leen correos y documentos, consultan APIs y bases de datos, y derivan casos con supervisión humana.</p></div>
-            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">📊</div><h3 class="text-sm font-bold text-white mb-2">Ciencia de Datos</h3><p class="text-gray-600 text-sm leading-relaxed">Análisis de audiencias, datos electorales y territoriales, modelos predictivos y dashboards para decidir con evidencia.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🎯</div><h3 class="text-sm font-bold text-white mb-2">Comunicación Estratégica</h3><p class="text-gray-400 text-sm leading-relaxed">Propuesta de valor, mensajes clave y relato institucional para emprendimientos, pymes e instituciones públicas.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🎨</div><h3 class="text-sm font-bold text-white mb-2">Branding & Diseño Editorial</h3><p class="text-gray-400 text-sm leading-relaxed">Manuales de marca, identidad visual, brochures, folletos, infografías y piezas gráficas institucionales.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🏛️</div><h3 class="text-sm font-bold text-white mb-2">Comunicación Institucional</h3><p class="text-gray-400 text-sm leading-relaxed">Cuentas públicas, protocolos y ceremonias, presentaciones ejecutivas para organismos del sector público.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">📱</div><h3 class="text-sm font-bold text-white mb-2">Marketing Digital</h3><p class="text-gray-400 text-sm leading-relaxed">Estrategia de contenidos, gestión de redes, campañas Meta y Google Ads, email marketing y métricas.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">💻</div><h3 class="text-sm font-bold text-white mb-2">Desarrollo Web & UX/UI</h3><p class="text-gray-400 text-sm leading-relaxed">Sitios web orientados a conversión, auditorías UX/UI, optimización de performance y experiencia de usuario.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🗳️</div><h3 class="text-sm font-bold text-white mb-2">Comunicación Política</h3><p class="text-gray-400 text-sm leading-relaxed">Asesoría en comunicación para partidos políticos, candidaturas e instituciones con agenda pública.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">🤖</div><h3 class="text-sm font-bold text-white mb-2">Automatización con IA</h3><p class="text-gray-400 text-sm leading-relaxed">Flujos en n8n y Make que leen correos y documentos, consultan APIs y bases de datos, y derivan casos con supervisión humana.</p></div>
+            <div class="p-7 rounded-2xl border border-white/5 transition-all hover:-translate-y-1 hover:border-pink-500/20" style="background:#0d0d0d;"><div class="text-2xl mb-4">📊</div><h3 class="text-sm font-bold text-white mb-2">Ciencia de Datos</h3><p class="text-gray-400 text-sm leading-relaxed">Análisis de audiencias, datos electorales y territoriales, modelos predictivos y dashboards para decidir con evidencia.</p></div>
         </div>
     </div>
 </section>
@@ -234,40 +242,40 @@
 <section id="sitios" class="s-dark2 py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <p class="section-tag text-center">Desarrollo web</p>
-        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4"><i class="fas fa-globe mr-3" style="color:#AFCA0B;font-size:0.8em;"></i>Sitios web realizados</h2>
-        <p class="text-center text-gray-600 mb-12 max-w-xl mx-auto text-sm">Sitios diseñados, desarrollados u optimizados con C&amp;C Comunicaciones Estratégicas. Todos están en línea: haz clic para visitarlos.</p>
+        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4">Sitios web realizados</h2>
+        <p class="text-center text-gray-400 mb-12 max-w-xl mx-auto text-sm">Sitios diseñados, desarrollados u optimizados con C&amp;C Comunicaciones Estratégicas. Todos están en línea: haz clic para visitarlos.</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <a href="https://www.cycomunicaciones.com" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/cycomunicaciones.jpg" alt="Portada de cycomunicaciones.com" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">C&amp;C Comunicaciones Estratégicas</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Sitio de mi agencia, hecho a medida en HTML. Optimización de velocidad (PageSpeed 89 en móvil), GA4/Tag Manager y SEO técnico.</p><span class="text-xs mt-3" style="color:#60a5fa;">cycomunicaciones.com →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">C&amp;C Comunicaciones Estratégicas</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Sitio de mi agencia, hecho a medida en HTML. Optimización de velocidad (PageSpeed 89 en móvil), GA4/Tag Manager y SEO técnico.</p><span class="text-xs mt-3" style="color:#60a5fa;">cycomunicaciones.com →</span></div>
             </a>
             <a href="https://emotrans-chile.cl" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/emotrans.jpg" alt="Portada de emotrans-chile.cl" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">EMO Trans Chile</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Portal de negocios de una empresa de logística internacional: diseño, desarrollo y mantención desde 2022, campañas Google Ads y medición con GA4.</p><span class="text-xs mt-3" style="color:#60a5fa;">emotrans-chile.cl →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">EMO Trans Chile</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Portal de negocios de una empresa de logística internacional: diseño, desarrollo y mantención desde 2022, campañas Google Ads y medición con GA4.</p><span class="text-xs mt-3" style="color:#60a5fa;">emotrans-chile.cl →</span></div>
             </a>
             <a href="https://www.manueldmaria.com" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/manueldmaria.jpg" alt="Portada de manueldmaria.com" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">Manuel D’María · MDM Inversiones</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Portal de entrada con estética premium que reúne las dos marcas del grupo.</p><span class="text-xs mt-3" style="color:#60a5fa;">manueldmaria.com →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">Manuel D’María · MDM Inversiones</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Portal de entrada con estética premium que reúne las dos marcas del grupo.</p><span class="text-xs mt-3" style="color:#60a5fa;">manueldmaria.com →</span></div>
             </a>
             <a href="https://findways.cl" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/findways.jpg" alt="Portada de findways.cl" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">FindWays Consulting</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Sitio de una consultora en cultura organizacional, con trabajo de SEO: el sitio pasó de no aparecer en Google a estar indexado.</p><span class="text-xs mt-3" style="color:#60a5fa;">findways.cl →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Sitio corporativo</span><h3 class="text-white font-bold text-sm">FindWays Consulting</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Sitio de una consultora en cultura organizacional, con trabajo de SEO: el sitio pasó de no aparecer en Google a estar indexado.</p><span class="text-xs mt-3" style="color:#60a5fa;">findways.cl →</span></div>
             </a>
             <a href="https://www.fuvocam.cl" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/fuvocam.jpg" alt="Portada de fuvocam.cl" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Fundación</span><h3 class="text-white font-bold text-sm">Fundación Voluntad de Cambio</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Sitio institucional de una ONG de educación, salud y proyectos comunitarios (2026).</p><span class="text-xs mt-3" style="color:#60a5fa;">fuvocam.cl →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Fundación</span><h3 class="text-white font-bold text-sm">Fundación Voluntad de Cambio</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Sitio institucional de una ONG de educación, salud y proyectos comunitarios (2026).</p><span class="text-xs mt-3" style="color:#60a5fa;">fuvocam.cl →</span></div>
             </a>
             <a href="https://fmerydau.cl" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/fmerydau.jpg" alt="Portada de fmerydau.cl" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Fundación</span><h3 class="text-white font-bold text-sm">Fundación Mery Dau</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Sitio en WordPress, logotipo y manual de marca web para una fundación de apoyo legal y psicosocial de Copiapó (2026).</p><span class="text-xs mt-3" style="color:#60a5fa;">fmerydau.cl →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Fundación</span><h3 class="text-white font-bold text-sm">Fundación Mery Dau</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Sitio en WordPress, logotipo y manual de marca web para una fundación de apoyo legal y psicosocial de Copiapó (2026).</p><span class="text-xs mt-3" style="color:#60a5fa;">fmerydau.cl →</span></div>
             </a>
             <a href="https://rsocialista.cl" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/rsocialista.jpg" alt="Portada de rsocialista.cl" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Comunicación política</span><h3 class="text-white font-bold text-sm">Recuperación Socialista</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Sitio en WordPress con noticias, columnas, análisis de datos y campañas; diseño, desarrollo y administración de contenidos.</p><span class="text-xs mt-3" style="color:#60a5fa;">rsocialista.cl →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Comunicación política</span><h3 class="text-white font-bold text-sm">Recuperación Socialista</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Sitio en WordPress con noticias, columnas, análisis de datos y campañas; diseño, desarrollo y administración de contenidos.</p><span class="text-xs mt-3" style="color:#60a5fa;">rsocialista.cl →</span></div>
             </a>
             <a href="https://revista.ispch.gob.cl" target="_blank" rel="noopener" class="project-card">
                 <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);"><img src="assets/images/sitios/revista-isp.jpg" alt="Portada de revista.ispch.gob.cl" loading="lazy" class="w-full h-full object-cover object-top"></div>
-                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Optimización OJS · SEO</span><h3 class="text-white font-bold text-sm">Revista del Instituto de Salud Pública</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Mejoramiento de la plataforma Open Journal Systems de la revista científica: indexación, OAI-PMH, flujo editorial y manual de uso (2026).</p><span class="text-xs mt-3" style="color:#60a5fa;">revista.ispch.gob.cl →</span></div>
+                <div class="p-5 flex flex-col gap-1 flex-1"><span class="type-badge" style="align-self:flex-start;">Optimización OJS · SEO</span><h3 class="text-white font-bold text-sm">Revista del Instituto de Salud Pública</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Mejoramiento de la plataforma Open Journal Systems de la revista científica: indexación, OAI-PMH, flujo editorial y manual de uso (2026).</p><span class="text-xs mt-3" style="color:#60a5fa;">revista.ispch.gob.cl →</span></div>
             </a>
         </div>
     </div>
@@ -277,43 +285,43 @@
 <section id="proyectos" class="s-dark1 py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <p class="section-tag text-center">Trabajos seleccionados</p>
-        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4"><i class="fas fa-folder-open mr-3" style="color:#60a5fa;font-size:0.8em;"></i>Portafolio</h2>
-        <p class="text-center text-gray-700 mb-12 max-w-xl mx-auto text-sm">Proyectos institucionales, corporativos y UX/UI desarrollados a lo largo de mi trayectoria profesional.</p>
+        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4">Portafolio</h2>
+        <p class="text-center text-gray-400 mb-12 max-w-xl mx-auto text-sm">Proyectos institucionales, corporativos y UX/UI desarrollados a lo largo de mi trayectoria profesional.</p>
 
         <h3 class="font-bold text-xs uppercase tracking-widest mb-6" style="color:#f472b6;">Proyectos UX/UI</h3>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
             <article class="project-card img-card" style="height:280px;">
                 <img src="assets/images/Captura de pantalla 2024-11-03 a las 18.43.32.png" alt="Corp. Municipal La Serena" class="w-full h-full object-cover absolute inset-0">
-                <div class="overlay"><span class="type-badge">UX Research</span><h3 class="text-white font-bold mb-1 text-sm">Corp. Municipal La Serena</h3><p class="text-gray-400 text-xs mb-3">Investigación y estudios de usuario</p><a href="https://www.figma.com/slides/QefkiImmylTpvXoSJqxGVX/Presentacion-CLS?node-id=173-126&t=mKTndNeI7gwpAfLd-1" target="_blank" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
+                <div class="overlay"><span class="type-badge">UX Research</span><h3 class="text-white font-bold mb-1 text-sm">Corp. Municipal La Serena</h3><p class="text-gray-400 text-xs mb-3">Investigación y estudios de usuario</p><a href="https://www.figma.com/slides/QefkiImmylTpvXoSJqxGVX/Presentacion-CLS?node-id=173-126&t=mKTndNeI7gwpAfLd-1" target="_blank" rel="noopener" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
             </article>
             <article class="project-card img-card" style="height:280px;">
                 <img src="assets/images/Captura de pantalla 2024-11-03 a las 18.57.25.png" alt="Chilote Shoes" class="w-full h-full object-cover absolute inset-0">
-                <div class="overlay"><span class="type-badge">UX/UI</span><h3 class="text-white font-bold mb-1 text-sm">Chilote Shoes</h3><p class="text-gray-400 text-xs mb-3">Evaluación heurística y prototipo</p><a href="https://www.figma.com/proto/YeREScetz7KCJMJAieBnnH/New_chiloteShoes_Alta-Calidad?node-id=325-283&starting-point-node-id=325%3A283" target="_blank" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
+                <div class="overlay"><span class="type-badge">UX/UI</span><h3 class="text-white font-bold mb-1 text-sm">Chilote Shoes</h3><p class="text-gray-400 text-xs mb-3">Evaluación heurística y prototipo</p><a href="https://www.figma.com/proto/YeREScetz7KCJMJAieBnnH/New_chiloteShoes_Alta-Calidad?node-id=325-283&starting-point-node-id=325%3A283" target="_blank" rel="noopener" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
             </article>
             <article class="project-card img-card" style="height:280px;">
                 <img src="assets/images/Captura de pantalla 2024-11-02 a las 15.13.07.png" alt="MaiFud" class="w-full h-full object-cover absolute inset-0">
-                <div class="overlay"><span class="type-badge">UX/UI</span><h3 class="text-white font-bold mb-1 text-sm">MaiFud</h3><p class="text-gray-400 text-xs mb-3">Investigación y prototipado</p><a href="https://www.figma.com/proto/tLfc7rAidvT5wmCSaEf3gw/maifud_alta?node-id=1-2&starting-point-node-id=1%3A2" target="_blank" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
+                <div class="overlay"><span class="type-badge">UX/UI</span><h3 class="text-white font-bold mb-1 text-sm">MaiFud</h3><p class="text-gray-400 text-xs mb-3">Investigación y prototipado</p><a href="https://www.figma.com/proto/tLfc7rAidvT5wmCSaEf3gw/maifud_alta?node-id=1-2&starting-point-node-id=1%3A2" target="_blank" rel="noopener" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
             </article>
             <article class="project-card img-card" style="height:280px;">
                 <img src="assets/images/TechFuture.png" alt="TechFuture 2025" class="w-full h-full object-cover absolute inset-0">
-                <div class="overlay"><span class="type-badge">Web</span><h3 class="text-white font-bold mb-1 text-sm">TechFuture 2025</h3><p class="text-gray-400 text-xs mb-3">HTML, CSS, JavaScript y PHP</p><a href="https://claubch.github.io/mi-examen-ui/" target="_blank" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
+                <div class="overlay"><span class="type-badge">Web</span><h3 class="text-white font-bold mb-1 text-sm">TechFuture 2025</h3><p class="text-gray-400 text-xs mb-3">HTML, CSS, JavaScript y PHP</p><a href="https://claubch.github.io/mi-examen-ui/" target="_blank" rel="noopener" class="text-xs font-medium" style="color:#60a5fa;">Ver proyecto →</a></div>
             </article>
         </div>
 
         <h3 class="font-bold text-xs uppercase tracking-widest mb-6" style="color:#f472b6;">Proyectos Institucionales & Corporativos</h3>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a href="https://drive.google.com/file/d/1yLIOJiXryq74OsrY2fflu9Hajk1DtHSz/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-700">2017</span></div><h3 class="text-white font-bold text-sm">Manual de Normas Gráficas Corporativas</h3><p class="text-gray-600 text-xs">Hospital Clínico Universidad de Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1nO9JuSUA6RWJPG5KuV7P5ra-qJZZsife/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Guía</span><span class="text-xs text-gray-700">2019</span></div><h3 class="text-white font-bold text-sm">Guía de Cuidados Pacientes COVID-19</h3><p class="text-gray-600 text-xs">Hospital Clínico Universidad de Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1Zga2t8hjdyJrpdTYVGAd5WPqT5Qx6ywC/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-700">2023</span></div><h3 class="text-white font-bold text-sm">Manual de Protocolos y Ceremonias</h3><p class="text-gray-600 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1eTU3S2n31YRMgqH6w_2-DNIEVKzr26q4/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-700">2024</span></div><h3 class="text-white font-bold text-sm">Manual de Usos y Estilo de Marca</h3><p class="text-gray-600 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1BA2tMLfsAjom6aX6eg9Egryi4DMd8lbK/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-700">2024</span></div><h3 class="text-white font-bold text-sm">Manual de Marca Institucional</h3><p class="text-gray-600 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1dVdBTFII7DkELRPQXm_KLI5fnm7patzh/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Brochure</span><span class="text-xs text-gray-700">2023</span></div><h3 class="text-white font-bold text-sm">Brochure Corporativo Institucional</h3><p class="text-gray-600 text-xs">ENVIROWELT</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1LX3ATOXpvlHrUfNgOJd6AUgwat2vhB/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-700">2023</span></div><h3 class="text-white font-bold text-sm">Código de Ética y Conducta</h3><p class="text-gray-600 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://www.emotranschile.cl/assets/docs/brochure_emo_2026.pdf" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Brochure</span><span class="text-xs text-gray-700">2026</span></div><h3 class="text-white font-bold text-sm">Brochure Corporativo Español</h3><p class="text-gray-600 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1fGm7zdtjSvaJbTG9Tdys7yy12-gWskm/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Brochure</span><span class="text-xs text-gray-700">2026</span></div><h3 class="text-white font-bold text-sm">Brochure Corporativo Inglés</h3><p class="text-gray-600 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1oTQZRgW9sQq9OuQUeuz6OVfbKsEI547/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Guía</span><span class="text-xs text-gray-700">2023</span></div><h3 class="text-white font-bold text-sm">Guía de Sucursales y Puertos Mundial</h3><p class="text-gray-600 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1ISvkybXYkYEsm5ReBWRrJ4QcNBvnJh8l/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Catálogo</span><span class="text-xs text-gray-700">2025</span></div><h3 class="text-white font-bold text-sm">Catálogo Maritime Spare Parts Express</h3><p class="text-gray-600 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
-            <a href="https://drive.google.com/file/d/1PTntkOh1oFW9PkqQOMDAWjD2P9T_cn0f/view" target="_blank" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Informe</span><span class="text-xs text-gray-700">2024</span></div><h3 class="text-white font-bold text-sm">Cuenta Pública — Comités de Seguridad</h3><p class="text-gray-600 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1yLIOJiXryq74OsrY2fflu9Hajk1DtHSz/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-400">2017</span></div><h3 class="text-white font-bold text-sm">Manual de Normas Gráficas Corporativas</h3><p class="text-gray-400 text-xs">Hospital Clínico Universidad de Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1nO9JuSUA6RWJPG5KuV7P5ra-qJZZsife/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Guía</span><span class="text-xs text-gray-400">2019</span></div><h3 class="text-white font-bold text-sm">Guía de Cuidados Pacientes COVID-19</h3><p class="text-gray-400 text-xs">Hospital Clínico Universidad de Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1Zga2t8hjdyJrpdTYVGAd5WPqT5Qx6ywC/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-400">2023</span></div><h3 class="text-white font-bold text-sm">Manual de Protocolos y Ceremonias</h3><p class="text-gray-400 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1eTU3S2n31YRMgqH6w_2-DNIEVKzr26q4/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-400">2024</span></div><h3 class="text-white font-bold text-sm">Manual de Usos y Estilo de Marca</h3><p class="text-gray-400 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1BA2tMLfsAjom6aX6eg9Egryi4DMd8lbK/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-400">2024</span></div><h3 class="text-white font-bold text-sm">Manual de Marca Institucional</h3><p class="text-gray-400 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1dVdBTFII7DkELRPQXm_KLI5fnm7patzh/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Brochure</span><span class="text-xs text-gray-400">2023</span></div><h3 class="text-white font-bold text-sm">Brochure Corporativo Institucional</h3><p class="text-gray-400 text-xs">ENVIROWELT</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1LX3ATOXpvlHrUfNgOJd6AUgwat2vhB/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Manual</span><span class="text-xs text-gray-400">2023</span></div><h3 class="text-white font-bold text-sm">Código de Ética y Conducta</h3><p class="text-gray-400 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://www.emotranschile.cl/assets/docs/brochure_emo_2026.pdf" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Brochure</span><span class="text-xs text-gray-400">2026</span></div><h3 class="text-white font-bold text-sm">Brochure Corporativo Español</h3><p class="text-gray-400 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1fGm7zdtjSvaJbTG9Tdys7yy12-gWskm/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Brochure</span><span class="text-xs text-gray-400">2026</span></div><h3 class="text-white font-bold text-sm">Brochure Corporativo Inglés</h3><p class="text-gray-400 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1oTQZRgW9sQq9OuQUeuz6OVfbKsEI547/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Guía</span><span class="text-xs text-gray-400">2023</span></div><h3 class="text-white font-bold text-sm">Guía de Sucursales y Puertos Mundial</h3><p class="text-gray-400 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1ISvkybXYkYEsm5ReBWRrJ4QcNBvnJh8l/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Catálogo</span><span class="text-xs text-gray-400">2025</span></div><h3 class="text-white font-bold text-sm">Catálogo Maritime Spare Parts Express</h3><p class="text-gray-400 text-xs">Emotrans Chile</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
+            <a href="https://drive.google.com/file/d/1PTntkOh1oFW9PkqQOMDAWjD2P9T_cn0f/view" target="_blank" rel="noopener" class="project-card p-5 gap-2"><div class="flex justify-between items-start"><span class="type-badge">Informe</span><span class="text-xs text-gray-400">2024</span></div><h3 class="text-white font-bold text-sm">Cuenta Pública — Comités de Seguridad</h3><p class="text-gray-400 text-xs">Municipalidad de San Bernardo</p><span class="text-xs mt-2" style="color:#60a5fa;">Ver documento →</span></a>
         </div>
     </div>
 </section>
@@ -322,11 +330,11 @@
 <section id="datos" class="s-dark2 py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <p class="section-tag text-center">Comunicación basada en datos</p>
-        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4"><i class="fas fa-chart-line mr-3" style="color:#f472b6;font-size:0.8em;"></i>Ciencia de datos</h2>
-        <p class="text-center text-gray-600 mb-12 max-w-xl mx-auto text-sm">10 proyectos de análisis y machine learning con Python, con notebooks reproducibles en Google Colab.</p>
+        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4">Ciencia de datos</h2>
+        <p class="text-center text-gray-400 mb-12 max-w-xl mx-auto text-sm">10 proyectos de análisis y machine learning con Python, con notebooks reproducibles en Google Colab.</p>
         <div class="grid lg:grid-cols-2 gap-8 items-center">
             <a href="https://claubch.github.io/Git/" target="_blank" rel="noopener" class="project-card"><img src="assets/images/sitios/ciencia-datos.jpg" alt="Portada del portafolio de ciencia de datos" loading="lazy" class="w-full"><div class="p-5 flex justify-between items-center"><span class="text-white font-bold text-sm">Portafolio de ciencia de datos</span><span class="text-xs" style="color:#60a5fa;">claubch.github.io/Git →</span></div></a>
-            <div class="grid sm:grid-cols-2 gap-4"><a href="https://github.com/ClauBCh/Git/tree/main/proyectos/proyecto-1-retail" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Rentabilidad en retail</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Clasificación con XGBoost: ¿una venta dará ganancia o pérdida?</p><p class="text-sm font-bold" style="color:#AFCA0B;">94% de exactitud · AUC 0,99</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a><a href="https://github.com/ClauBCh/Git/tree/main/proyectos/proyecto-2-elecciones-2024" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Elecciones Chile 2024</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">EDA de 4 elecciones SERVEL y modelo de la coalición ganadora por comuna</p><p class="text-sm font-bold" style="color:#AFCA0B;">+32 mil registros</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a><a href="https://github.com/ClauBCh/Git/tree/main/clasificacion/prestamos-lightgbm" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Aprobación de préstamos</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">LightGBM explicado con SHAP</p><p class="text-sm font-bold" style="color:#AFCA0B;">85% de exactitud</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a><a href="https://github.com/ClauBCh/Git/tree/main/regresion/viviendas-california" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Valor de viviendas</h3><p class="text-gray-500 text-xs leading-relaxed flex-1">Regresión con LightGBM y SVR</p><p class="text-sm font-bold" style="color:#AFCA0B;">R² 0,85</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a></div>
+            <div class="grid sm:grid-cols-2 gap-4"><a href="https://github.com/ClauBCh/Git/tree/main/proyectos/proyecto-1-retail" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Rentabilidad en retail</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Clasificación con XGBoost: ¿una venta dará ganancia o pérdida?</p><p class="text-sm font-bold" style="color:#AFCA0B;">94% de exactitud · AUC 0,99</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a><a href="https://github.com/ClauBCh/Git/tree/main/proyectos/proyecto-2-elecciones-2024" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Elecciones Chile 2024</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">EDA de 4 elecciones SERVEL y modelo de la coalición ganadora por comuna</p><p class="text-sm font-bold" style="color:#AFCA0B;">+32 mil registros</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a><a href="https://github.com/ClauBCh/Git/tree/main/clasificacion/prestamos-lightgbm" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Aprobación de préstamos</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">LightGBM explicado con SHAP</p><p class="text-sm font-bold" style="color:#AFCA0B;">85% de exactitud</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a><a href="https://github.com/ClauBCh/Git/tree/main/regresion/viviendas-california" target="_blank" rel="noopener" class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Machine learning</span><h3 class="text-white font-bold text-sm">Valor de viviendas</h3><p class="text-gray-400 text-xs leading-relaxed flex-1">Regresión con LightGBM y SVR</p><p class="text-sm font-bold" style="color:#AFCA0B;">R² 0,85</p><span class="text-xs" style="color:#60a5fa;">Ver en GitHub →</span></a></div>
         </div>
     </div>
 </section>
@@ -335,26 +343,35 @@
 <section id="automatizacion" class="s-black py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <p class="section-tag text-center">Agentes IA y automatización</p>
-        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4"><i class="fas fa-robot mr-3" style="color:#AFCA0B;font-size:0.8em;"></i>Automatización de procesos</h2>
-        <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto text-sm">Bootcamp de Agentes IA y Automatización de Tareas (Skillnest / Banco de Chile): del análisis del proceso al workflow funcionando, con APIs, bases de datos, contenedores y control de errores.</p>
-        <div class="grid lg:grid-cols-2 gap-8 items-start">
-            <a href="https://github.com/ClauBCh/bootcamp-agentes-ia/tree/main/avance-1" target="_blank" rel="noopener" class="project-card">
-                <div style="background:#fff;"><img src="assets/images/sitios/calbuco-arquitectura.jpg" alt="Arquitectura lógica del flujo de reclamos de Calbuco" loading="lazy" class="w-full"></div>
-                <div class="p-6 flex flex-col gap-2">
-                    <span class="type-badge" style="align-self:flex-start;">Proyecto integrador · n8n</span>
-                    <h3 class="text-white font-bold">Reclamos de proveedores — Distribuidora Calbuco</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">Correo en Gmail → motor de IA que extrae y clasifica en JSON → validación → consulta al ERP → derivación a Cuentas por Pagar o Finanzas. Rutas de falla 401/404/429/500 y decisiones financieras siempre en manos de una persona.</p>
-                    <div class="flex flex-wrap gap-6 mt-2"><div><p class="text-xl font-bold" style="color:#AFCA0B;">31,2 h</p><p class="text-xs text-gray-600">liberadas al mes (estimado)</p></div><div><p class="text-xl font-bold" style="color:#AFCA0B;">4,6 meses</p><p class="text-xs text-gray-600">payback</p></div><div><p class="text-xl font-bold" style="color:#AFCA0B;">10/10</p><p class="text-xs text-gray-600">pruebas en Postman</p></div></div>
-                    <span class="text-xs mt-2" style="color:#60a5fa;">Ver entrega en GitHub →</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4">Automatización de procesos</h2>
+        <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Bootcamp de Agentes IA y Automatización de Tareas (Skillnest / Banco de Chile): del análisis del proceso al agente funcionando, con datos, seguridad y control de errores.</p>
+        <div class="grid lg:grid-cols-5 gap-8 items-start">
+            <article class="project-card lg:col-span-3">
+                <a href="assets/images/sitios/calbuco-arquitectura-final.jpg" target="_blank" rel="noopener" style="background:#fff;display:block;" aria-label="Ver la arquitectura en tamaño completo"><img src="assets/images/sitios/calbuco-arquitectura-final.jpg" alt="Arquitectura lógica del agente de reclamos: entradas por Gmail y webhook, pasos del agente en n8n, servicios externos y tablas de PostgreSQL" loading="lazy" class="w-full"></a>
+                <div class="p-6 md:p-8 flex flex-col gap-3">
+                    <span class="type-badge" style="align-self:flex-start;">Proyecto final · n8n + IA</span>
+                    <h3 class="text-white font-bold text-xl">Agente de reclamos de proveedores — Distribuidora Calbuco</h3>
+                    <p class="text-gray-300 leading-relaxed">Un agente en n8n recibe cada reclamo por Gmail, busca las políticas del caso con RAG, lo clasifica con IA y verifica al proveedor en el ERP. Once reglas deciden si el caso se asigna solo o pasa a una persona, y todo queda registrado en PostgreSQL.</p>
+                    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
+                        <div class="flex flex-col"><dt class="text-xs text-gray-400">horas liberadas al mes (estimado)</dt><dd class="text-2xl font-bold order-first" style="color:#AFCA0B;">31,2</dd></div>
+                        <div class="flex flex-col"><dt class="text-xs text-gray-400">meses de payback</dt><dd class="text-2xl font-bold order-first" style="color:#AFCA0B;">4,6</dd></div>
+                        <div class="flex flex-col"><dt class="text-xs text-gray-400">pruebas que coinciden con lo esperado</dt><dd class="text-2xl font-bold order-first" style="color:#AFCA0B;">9 de 9</dd></div>
+                        <div class="flex flex-col"><dt class="text-xs text-gray-400">reglas de derivación a una persona</dt><dd class="text-2xl font-bold order-first" style="color:#AFCA0B;">11</dd></div>
+                    </dl>
+                    <div class="flex flex-wrap gap-3 mt-3">
+                        <a href="https://github.com/ClauBCh/bootcamp-agentes-ia/tree/main/avance-3" target="_blank" rel="noopener" class="link-btn primary">Ver el proyecto en GitHub →</a>
+                        <a href="assets/images/sitios/calbuco-tobe-final.jpg" target="_blank" rel="noopener" class="link-btn">Proceso TO-BE (BPMN)</a>
+                        <a href="https://github.com/ClauBCh/bootcamp-agentes-ia" target="_blank" rel="noopener" class="link-btn">Todas las entregas</a>
+                    </div>
                 </div>
-            </a>
-            <div class="grid sm:grid-cols-2 gap-4">
-                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Análisis</span><h3 class="text-white font-bold text-sm">Procesos AS-IS / TO-BE</h3><p class="text-gray-500 text-xs leading-relaxed">Modelado BPMN en draw.io, puntos de dolor, matriz de priorización con ROI y payback.</p></div>
-                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Orquestación</span><h3 class="text-white font-bold text-sm">n8n y Make</h3><p class="text-gray-500 text-xs leading-relaxed">Workflows con nodos de control, loops, subworkflows, Error Trigger y reintentos.</p></div>
-                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Integraciones</span><h3 class="text-white font-bold text-sm">APIs, webhooks y seguridad</h3><p class="text-gray-500 text-xs leading-relaxed">HTTP Request, webhooks con firma y callback, API Key, JWT y OAuth 2.0, pruebas en Postman, túneles con ngrok.</p></div>
-                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Datos</span><h3 class="text-white font-bold text-sm">SQL, PostgreSQL y Supabase</h3><p class="text-gray-500 text-xs leading-relaxed">Tablas relacionadas, consultas SQL, CRUD desde n8n, respaldo con schema.sql y restauración.</p></div>
-                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Infraestructura</span><h3 class="text-white font-bold text-sm">Docker y Docker Compose</h3><p class="text-gray-500 text-xs leading-relaxed">n8n autoalojado en contenedores, volúmenes, variables de entorno, logs y troubleshooting.</p></div>
-                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">IA</span><h3 class="text-white font-bold text-sm">Agentes y prompts</h3><p class="text-gray-500 text-xs leading-relaxed">AI Agent con Gemini, tool calling, memoria, RAG con Supabase Vector Store y derivación a humano.</p></div>
+            </article>
+            <div class="grid sm:grid-cols-2 gap-4 lg:col-span-2">
+                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Análisis</span><h3 class="text-white font-bold text-sm">Procesos AS-IS / TO-BE</h3><p class="text-gray-400 text-sm leading-relaxed">Modelado BPMN en draw.io, matriz de priorización con ROI, payback y sensibilidad.</p></div>
+                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">IA</span><h3 class="text-white font-bold text-sm">Agentes, RAG y prompts</h3><p class="text-gray-400 text-sm leading-relaxed">AI Agent con Groq y herramienta al ERP, RAG con embeddings de Gemini, memoria por hilo y derivación a humano.</p></div>
+                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Orquestación</span><h3 class="text-white font-bold text-sm">n8n y Make</h3><p class="text-gray-400 text-sm leading-relaxed">Workflows con subworkflows, Error Workflow que clasifica fallas, reintentos y baterías de prueba.</p></div>
+                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Integraciones</span><h3 class="text-white font-bold text-sm">APIs, webhooks y seguridad</h3><p class="text-gray-400 text-sm leading-relaxed">Gmail con OAuth 2.0, webhook con token en cabecera, API Key, Postman y túnel HTTPS con ngrok.</p></div>
+                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Datos</span><h3 class="text-white font-bold text-sm">PostgreSQL y pgvector</h3><p class="text-gray-400 text-sm leading-relaxed">UPSERT por caso, registro de cada paso, base de conocimiento vectorial y respaldo con schema.sql.</p></div>
+                <div class="project-card p-5 gap-2"><span class="type-badge" style="align-self:flex-start;">Infraestructura</span><h3 class="text-white font-bold text-sm">Docker y Docker Compose</h3><p class="text-gray-400 text-sm leading-relaxed">n8n autoalojado en contenedores, volúmenes, variables de entorno y troubleshooting con logs.</p></div>
             </div>
         </div>
     </div>
@@ -394,12 +411,12 @@
 <section id="contacto" class="s-black py-20 mb-12">
     <div class="max-w-2xl mx-auto px-4 sm:px-6">
         <p class="section-tag text-center">Escríbeme</p>
-        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-3"><i class="fas fa-envelope mr-3" style="color:#f472b6;font-size:0.8em;"></i>Conversemos</h2>
-        <p class="text-center text-gray-600 mb-10 text-sm">Cuéntame tu proyecto por el canal que prefieras.</p>
+        <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-3">Conversemos</h2>
+        <p class="text-center text-gray-400 mb-10 text-sm">Cuéntame tu proyecto por el canal que prefieras.</p>
         <div class="grid sm:grid-cols-3 gap-4">
-            <a href="mailto:info@cycomunicaciones.com" class="project-card p-6 items-center text-center gap-2"><i class="fas fa-envelope text-2xl" style="color:#f472b6;"></i><span class="text-white font-bold text-sm">Correo</span><span class="text-gray-500 text-xs">info@cycomunicaciones.com</span></a>
-            <a href="https://wa.me/56932405152" target="_blank" rel="noopener" class="project-card p-6 items-center text-center gap-2"><i class="fab fa-whatsapp text-2xl" style="color:#4ade80;"></i><span class="text-white font-bold text-sm">WhatsApp</span><span class="text-gray-500 text-xs">+56 9 3240 5152</span></a>
-            <a href="https://www.linkedin.com/in/claudia-barahona-chang-29076a26/" target="_blank" rel="noopener" class="project-card p-6 items-center text-center gap-2"><i class="fab fa-linkedin text-2xl" style="color:#60a5fa;"></i><span class="text-white font-bold text-sm">LinkedIn</span><span class="text-gray-500 text-xs">Claudia Barahona Chang</span></a>
+            <a href="mailto:info@cycomunicaciones.com" class="project-card p-6 items-center text-center gap-2"><i class="fas fa-envelope text-2xl" style="color:#f472b6;"></i><span class="text-white font-bold text-sm">Correo</span><span class="text-gray-400 text-xs">info@cycomunicaciones.com</span></a>
+            <a href="https://wa.me/56932405152" target="_blank" rel="noopener" class="project-card p-6 items-center text-center gap-2"><i class="fab fa-whatsapp text-2xl" style="color:#4ade80;"></i><span class="text-white font-bold text-sm">WhatsApp</span><span class="text-gray-400 text-xs">+56 9 3240 5152</span></a>
+            <a href="https://www.linkedin.com/in/claudia-barahona-chang-29076a26/" target="_blank" rel="noopener" class="project-card p-6 items-center text-center gap-2"><i class="fab fa-linkedin text-2xl" style="color:#60a5fa;"></i><span class="text-white font-bold text-sm">LinkedIn</span><span class="text-gray-400 text-xs">Claudia Barahona Chang</span></a>
         </div>
     </div>
 </section>
@@ -412,23 +429,23 @@
         <div class="flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-center md:text-left">
                 <p class="font-semibold text-white">Claudia Barahona Chang</p>
-                <p class="text-gray-700 text-sm">Directora · C&C Comunicaciones Estratégicas</p>
-                <p class="text-gray-800 text-xs mt-1">© 2026 · Santiago, Chile</p>
+                <p class="text-gray-400 text-sm">Directora · C&C Comunicaciones Estratégicas</p>
+                <p class="text-gray-400 text-xs mt-1">© 2026 · Santiago, Chile</p>
             </div>
             <div class="flex items-center gap-6">
-                <a href="https://www.linkedin.com/in/claudia-barahona-chang-29076a26/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-gray-700 hover:text-blue-400 transition-colors">
+                <a href="https://www.linkedin.com/in/claudia-barahona-chang-29076a26/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-gray-400 hover:text-blue-400 transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
-                <a href="https://x.com/claucatb" target="_blank" rel="noopener noreferrer" aria-label="X" class="text-gray-700 hover:text-white transition-colors">
+                <a href="https://x.com/claucatb" target="_blank" rel="noopener noreferrer" aria-label="X" class="text-gray-400 hover:text-white transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
                 </a>
-                <a href="https://www.behance.net/claudiabarahona" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="text-gray-700 hover:text-blue-400 transition-colors">
+                <a href="https://www.behance.net/claudiabarahona" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="text-gray-400 hover:text-blue-400 transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3H6C4.34315 3 3 4.34315 3 6V18C3 19.6569 4.34315 21 6 21H18C19.6569 21 21 19.6569 21 18V12"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 14C7 12.3431 8.34315 11 10 11H14C15.6569 11 17 12.3431 17 14C17 15.6569 15.6569 17 14 17H7V7H13C14.6569 7 16 8.34315 16 10C16 11.6569 14.6569 13 13 13H7"/></svg>
                 </a>
-                <a href="https://wa.me/56932405152" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="text-gray-700 hover:text-green-400 transition-colors">
+                <a href="https://wa.me/56932405152" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="text-gray-400 hover:text-green-400 transition-colors">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 </a>
-                <a href="https://www.cycomunicaciones.com" target="_blank" class="text-xs text-gray-700 hover:text-white transition-colors">cycomunicaciones.com →</a>
+                <a href="https://www.cycomunicaciones.com" target="_blank" rel="noopener" class="text-xs text-gray-400 hover:text-white transition-colors">cycomunicaciones.com →</a>
             </div>
         </div>
     </div>
